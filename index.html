@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="WoolRadar 羊毛雷达：把抽奖帖子变成可执行的提醒清单">
+  <meta name="theme-color" content="#17102a">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="羊毛雷达">
+  <title>WoolRadar 羊毛雷达</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="glow glow-a"></div><div class="glow glow-b"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="WoolRadar 首页">
+      <span class="brand-mark" aria-hidden="true">🐉</span>
+      <span><strong>WoolRadar</strong><small>羊毛雷达</small></span>
+    </a>
+    <nav aria-label="页面导航">
+      <a href="#tool">开始扫描</a><a href="#results">结果</a><a href="#how">怎么用</a>
+    </nav>
+    <span class="badge">Merry Shipmas · OpenAI</span>
+    <button class="btn ghost install-btn" type="button" data-install hidden>安装 App</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <p class="eyebrow">PASTE · SCORE · REMIND</p>
+        <h1>把抽奖帖子，<br><span>变成行动清单。</span></h1>
+        <p class="lead">粘贴抽奖 / 薅羊毛帖子，WoolRadar 自动提取奖品、开奖时间与参与要求，按有用程度打分，过滤没用的时尚小玩意和酒店住宿，再生成提醒清单与日历文件。</p>
+        <div class="hero-actions">
+          <button class="btn primary" id="demoBtn" type="button">一键示例演示</button>
+          <a class="btn ghost" href="#tool">粘贴我的帖子</a>
+        </div>
+        <ul class="trust">
+          <li>✓ 无需注册</li><li>✓ 无 Key 也能用</li><li>✓ 本地规则兜底</li><li>✓ 导出 .ics</li>
+        </ul>
+      </div>
+      <aside class="radar-card" aria-label="扫描预览">
+        <div class="radar"><span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span><span class="sweep"></span><i class="dot d1"></i><i class="dot d2"></i><i class="dot d3"></i><b>🐉</b></div>
+        <div class="mini-row"><span>电子产品</span><strong>92 分</strong></div>
+        <div class="mini-row"><span>现金红包</span><strong>88 分</strong></div>
+        <div class="mini-row muted"><span>唇釉 / 酒店住宿</span><strong>已过滤</strong></div>
+      </aside>
+    </section>
+
+    <section class="panel" id="tool">
+      <div class="panel-head">
+        <div><p class="eyebrow">01 · INPUT</p><h2>粘贴帖子文本</h2></div>
+        <p>多条帖子用单独一行的 <code>---</code> 分隔。文本只在你的浏览器里处理；填了 API Key 时才会发送给 OpenAI。</p>
+      </div>
+      <label class="sr-only" for="inputText">抽奖帖子文本</label>
+      <textarea id="inputText" rows="11" placeholder="例如：宠粉抽奖！关注+点赞+评论，抽 1 位送 iPad，12月20日 20:00 开奖……"></textarea>
+      <div class="options">
+        <label>OpenAI API Key（可选）
+          <input id="apiKey" type="password" autocomplete="off" placeholder="sk-…（只保存在当前页面内存）">
+        </label>
+        <label>模型
+          <input id="model" type="text" value="gpt-4o-mini" autocomplete="off">
+        </label>
+        <label class="check"><input id="useAi" type="checkbox"> 用 OpenAI 增强提取</label>
+      </div>
+      <div class="actions">
+        <button class="btn primary" id="analyzeBtn" type="button">开始扫描</button>
+        <button class="btn ghost" id="sampleBtn" type="button">填入示例</button>
+        <button class="btn text" id="clearBtn" type="button">清空</button>
+        <span id="status" role="status" aria-live="polite"></span>
+      </div>
+    </section>
+
+    <section class="panel" id="results">
+      <div class="panel-head">
+        <div><p class="eyebrow">02 · RESULTS</p><h2>扫描结果</h2></div>
+        <div class="actions compact">
+          <button class="btn ghost" id="copyBtn" type="button" disabled>复制清单</button>
+          <button class="btn primary" id="icsBtn" type="button" disabled>导出 .ics 日历</button>
+        </div>
+      </div>
+      <div class="stats" id="stats">
+        <div><strong>0</strong><span>识别帖子</span></div>
+        <div><strong>0</strong><span>值得参加</span></div>
+        <div><strong>0</strong><span>已过滤</span></div>
+        <div><strong>—</strong><span>最高分</span></div>
+      </div>
+      <div id="cards" class="cards">
+        <div class="empty">还没有结果。点「一键示例演示」，3 秒看懂它怎么工作。</div>
+      </div>
+      <div class="checklist-wrap">
+        <h3>提醒清单</h3>
+        <ul id="checklist" class="checklist"><li class="empty-li">扫描后，这里会生成可勾选的行动清单。</li></ul>
+      </div>
+    </section>
+
+    <section class="how" id="how">
+      <article><b>1</b><h3>粘贴</h3><p>从微博、小红书、B站、抖音复制抽奖文案，多条用 --- 分隔。</p></article>
+      <article><b>2</b><h3>打分过滤</h3><p>电子、现金、家电、食品加分；小玩意、酒店住宿、无明确时间直接降权或过滤。</p></article>
+      <article><b>3</b><h3>提醒</h3><p>勾选完成项，导出 .ics 到手机/电脑日历，开奖前 1 小时提醒。</p></article>
+    </section>
+  </main>
+
+  <footer>
+    <span>🐉 WoolRadar 羊毛雷达</span>
+    <span>Built for Merry Shipmas · Static site · MIT License</span>
+  </footer>
+
+  <nav class="bottom-nav" aria-label="App 底部导航">
+    <a href="#tool"><span>📋</span>粘贴</a>
+    <a href="#results"><span>🎯</span>结果</a>
+    <a href="#how"><span>💡</span>玩法</a>
+    <button type="button" data-install><span>📲</span>安装</button>
+  </nav>
+  <script src="app.js"></script>
+</body>
+</html>
