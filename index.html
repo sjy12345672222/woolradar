@@ -23,7 +23,7 @@
       <span><strong>WoolRadar</strong><small>羊毛雷达</small></span>
     </a>
     <nav aria-label="页面导航">
-      <a href="#tool">开始扫描</a><a href="#results">结果</a><a href="#how">怎么用</a>
+      <a href="#tool">开始扫描</a><a href="#results">结果</a><a href="#agent">Agent</a><a href="#how">怎么用</a>
     </nav>
     <span class="badge">Merry Shipmas · OpenAI</span>
     <button class="btn ghost install-btn" type="button" data-install hidden>安装 App</button>
@@ -40,7 +40,7 @@
           <a class="btn ghost" href="#tool">粘贴我的帖子</a>
         </div>
         <ul class="trust">
-          <li>✓ 无需注册</li><li>✓ 无 Key 也能用</li><li>✓ 本地规则兜底</li><li>✓ 导出 .ics</li>
+          <li>✓ 无需注册</li><li>✓ 无 Key 也能用</li><li>✓ 本地规则兜底</li><li>✓ 导出 .ics</li><li>✓ 本地 Agent</li>
         </ul>
       </div>
       <aside class="radar-card" aria-label="扫描预览">
@@ -98,6 +98,30 @@
       </div>
     </section>
 
+    <section class="panel" id="agent">
+      <div class="panel-head">
+        <div><p class="eyebrow">03 · LOCAL AGENT</p><h2>导入 Agent，自己电脑自动排队抽</h2></div>
+        <p>把值得抽的清单变成任务文件，在你自己的电脑上运行本地 Agent：它逐个打开链接、打印要求和建议评论，你手动完成关注/点赞/评论后按回车，它再继续下一条。带随机停顿和每日上限，不绕验证码、不批量刷。</p>
+      </div>
+      <div class="agent-steps">
+        <article><b>1</b><h3>导出任务</h3><p>先扫描帖子，再下载或复制 <code>agent-tasks.json</code>（含奖品、开奖时间、要求、建议评论、链接）。帖子里带链接会自动提取。</p></article>
+        <article><b>2</b><h3>下载脚本</h3><p>下载 <code>woolradar_agent.py</code>，和任务文件放同一文件夹。只需要 Python 3，不用装任何库。</p></article>
+        <article><b>3</b><h3>自己电脑运行</h3><p>终端运行 <code>python3 woolradar_agent.py</code>，它逐个打开抽奖页，你做完按回车。跑完生成的 <code>agent-results.json</code> 可导入回来查看状态。</p></article>
+      </div>
+      <div class="actions">
+        <button class="btn primary" id="agentExportBtn" type="button" disabled>下载 agent-tasks.json</button>
+        <button class="btn ghost" id="agentCopyBtn" type="button" disabled>复制任务 JSON</button>
+        <a class="btn ghost" href="woolradar_agent.py" download>下载 woolradar_agent.py</a>
+        <span id="agentStatus" role="status" aria-live="polite">先扫描出值得参加的结果，这里就能导出。</span>
+      </div>
+      <div class="agent-import">
+        <label>导入任务 / 结果 JSON 查看状态
+          <input id="agentImport" type="file" accept="application/json,.json">
+        </label>
+        <div id="agentImportList" class="agent-list"><p class="empty-li">还没有导入。运行完 Agent 后，把 agent-results.json 导进来，就能看到哪些已完成、哪些跳过。</p></div>
+      </div>
+    </section>
+
     <section class="how" id="how">
       <article><b>1</b><h3>粘贴</h3><p>从微博、小红书、B站、抖音复制抽奖文案，多条用 --- 分隔。</p></article>
       <article><b>2</b><h3>打分过滤</h3><p>电子、现金、家电、食品加分；小玩意、酒店住宿、无明确时间直接降权或过滤。</p></article>
@@ -113,6 +137,7 @@
   <nav class="bottom-nav" aria-label="App 底部导航">
     <a href="#tool"><span>📋</span>粘贴</a>
     <a href="#results"><span>🎯</span>结果</a>
+    <a href="#agent"><span>🤖</span>Agent</a>
     <a href="#how"><span>💡</span>玩法</a>
     <button type="button" data-install><span>📲</span>安装</button>
   </nav>

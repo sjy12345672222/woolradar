@@ -4,7 +4,9 @@ const $ = (id) => document.getElementById(id);
 const els = {
   input: $("inputText"), apiKey: $("apiKey"), model: $("model"), useAi: $("useAi"),
   status: $("status"), cards: $("cards"), checklist: $("checklist"), stats: $("stats"),
-  copyBtn: $("copyBtn"), icsBtn: $("icsBtn")
+  copyBtn: $("copyBtn"), icsBtn: $("icsBtn"),
+  agentExportBtn: $("agentExportBtn"), agentCopyBtn: $("agentCopyBtn"),
+  agentStatus: $("agentStatus"), agentImport: $("agentImport"), agentImportList: $("agentImportList")
 };
 
 const SAMPLE = `宠粉抽奖！关注 + 点赞 + 收藏 + 评论，抽 1 位送 iPad 11，12月20日 20:00 开奖，中奖私信通知。
@@ -70,6 +72,23 @@ function extractPrize(text) {
   const hit = USEFUL.flatMap(c => c.words).find(w => text.toLowerCase().includes(w.toLowerCase()));
   return hit ? hit : text.slice(0, 28) + (text.length > 28 ? "…" : "");
 }
+function extractUrl(text) {
+  const m = String(text || "").match(/https?:\/\/[^\s，。；、）)】]+/);
+  return m ? m[0].replace(/[.,;]+$/, "") : "";
+}
+function suggestedComment(prize, category) {
+  const templates = [
+    `这个${prize}真的很实用，希望能抽中，祝大家好运`,
+    `蹲一下${prize}，开奖记得踢我一下`,
+    `${prize}正好用得上，参与一下，期待好消息`,
+    `来试试运气，${prize}太香了`,
+    `已完成要求，希望这次能轮到我`
+  ];
+  let h = 0;
+  for (const ch of String(prize || category || "")) h = (h * 31 + ch.codePointAt(0)) >>> 0;
+  return templates[h % templates.length];
+}
+
 function analyzeLocal(text) {
   return splitPosts(text).map((raw) => {
     const lower = raw.toLowerCase();
@@ -92,7 +111,8 @@ function analyzeLocal(text) {
     return {
       prize: extractPrize(raw), date, requirements, score,
       category: cats[0]?.label || "其他", filtered: Boolean(filter),
-      filterReason: filter?.label || "", reason: reasons.join("；"), raw
+      filterReason: filter?.label || "", reason: reasons.join("；"), raw,
+      url: extractUrl(raw)
     };
   }).sort((a,b) => b.score - a.score);
 }
@@ -122,7 +142,8 @@ async function analyzeWithOpenAI(text) {
     requirements: Array.isArray(x.requirements) ? x.requirements.map(String) : [],
     score: Math.max(0, Math.min(100, Number(x.score) || 0)),
     category: String(x.category || "其他"), filtered: Boolean(x.filtered),
-    filterReason: String(x.filterReason || ""), reason: String(x.reason || "AI 提取"), raw: ""
+    filterReason: String(x.filterReason || ""), reason: String(x.reason || "AI 提取"), raw: "",
+    url: extractUrl(String(x.url || ""))
   })).sort((a,b)=>b.score-a.score);
 }
 
@@ -162,6 +183,9 @@ function render() {
     cb.addEventListener("change", () => cb.closest("li").classList.toggle("done", cb.checked)));
   els.copyBtn.disabled = !todo.length;
   els.icsBtn.disabled = !todo.some(r => r.date && !isNaN(r.date));
+  if (els.agentExportBtn) els.agentExportBtn.disabled = !todo.length;
+  if (els.agentCopyBtn) els.agentCopyBtn.disabled = !todo.length;
+  if (els.agentStatus && todo.length) els.agentStatus.textContent = `已准备 ${todo.length} 条 Agent 任务，可下载或复制。`;
 }
 
 async function analyze() {
@@ -208,6 +232,71 @@ function exportIcs() {
   setTimeout(()=>URL.revokeObjectURL(a.href), 1000);
 }
 
+
+function buildAgentTasks() {
+  const todo = results.filter(r => !r.filtered && r.score >= 45);
+  return {
+    version: 1,
+    source: "woolradar",
+    generated_at: new Date().toISOString(),
+    instructions: "Run woolradar_agent.py on your own computer. It opens each link and waits for you to finish manually. No captcha bypass, no bulk automation.",
+    tasks: todo.map((r, i) => ({
+      id: `task-${i + 1}`,
+      prize: r.prize,
+      draw_time: r.date && !isNaN(r.date) ? r.date.toISOString() : null,
+      draw_time_text: fmtDate(r.date),
+      requirements: r.requirements,
+      suggested_comment: suggestedComment(r.prize, r.category),
+      url: r.url || "",
+      score: r.score,
+      category: r.category,
+      status: "pending"
+    }))
+  };
+}
+function agentTasksJson() { return JSON.stringify(buildAgentTasks(), null, 2); }
+function downloadAgentTasks() {
+  const payload = buildAgentTasks();
+  if (!payload.tasks.length) { els.agentStatus.textContent = "暂无值得参加的任务，先扫描帖子。"; return; }
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" }));
+  a.download = "agent-tasks.json"; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  els.agentStatus.textContent = `已下载 ${payload.tasks.length} 条任务，和 woolradar_agent.py 放同一文件夹运行。`;
+}
+async function copyAgentTasks() {
+  try {
+    await navigator.clipboard.writeText(agentTasksJson());
+    els.agentStatus.textContent = "任务 JSON 已复制，粘贴保存为 agent-tasks.json 即可。";
+  } catch { els.agentStatus.textContent = "复制失败，请用下载按钮。"; }
+}
+function renderImportedAgent(data) {
+  const tasks = Array.isArray(data) ? data : data?.tasks;
+  if (!Array.isArray(tasks) || !tasks.length) throw new Error("JSON 里没有 tasks 数组。");
+  const counts = { done: 0, skipped: 0, pending: 0 };
+  tasks.forEach(t => { counts[t.status === "done" ? "done" : t.status === "skipped" ? "skipped" : "pending"]++; });
+  const label = { done: "✅ 已完成", skipped: "⏭ 已跳过", pending: "⏳ 待处理" };
+  els.agentImportList.innerHTML =
+    `<p class="agent-summary">共 ${tasks.length} 条 · 已完成 ${counts.done} · 已跳过 ${counts.skipped} · 待处理 ${counts.pending}</p>` +
+    tasks.map(t => {
+      const st = t.status === "done" ? "done" : t.status === "skipped" ? "skipped" : "pending";
+      const url = extractUrl(String(t.url || ""));
+      return `<div class="agent-item ${st}"><span>${label[st]}</span><strong>${escapeHtml(t.prize || "未识别奖品")}</strong>` +
+        `<small>${escapeHtml(t.draw_time_text || t.draw_time || "开奖时间未写明")}` +
+        `${Array.isArray(t.requirements) && t.requirements.length ? " · " + escapeHtml(t.requirements.join("、")) : ""}</small>` +
+        `${url ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">打开链接</a>` : ""}</div>`;
+    }).join("");
+}
+async function importAgentFile(file) {
+  if (!file) return;
+  try {
+    renderImportedAgent(JSON.parse(await file.text()));
+    els.agentStatus.textContent = `已导入 ${file.name}。`;
+  } catch (e) {
+    els.agentStatus.textContent = "导入失败：" + e.message;
+  }
+}
+
 $("analyzeBtn").addEventListener("click", analyze);
 $("sampleBtn").addEventListener("click", ()=>{ els.input.value = SAMPLE; els.status.textContent="示例已填入，点开始扫描。"; });
 $("demoBtn").addEventListener("click", ()=>{ els.input.value = SAMPLE; analyze(); });
@@ -217,6 +306,9 @@ els.copyBtn.addEventListener("click", async ()=>{
   catch { els.status.textContent="复制失败，请手动选择清单文本。"; }
 });
 els.icsBtn.addEventListener("click", exportIcs);
+if (els.agentExportBtn) els.agentExportBtn.addEventListener("click", downloadAgentTasks);
+if (els.agentCopyBtn) els.agentCopyBtn.addEventListener("click", copyAgentTasks);
+if (els.agentImport) els.agentImport.addEventListener("change", () => importAgentFile(els.agentImport.files[0]));
 render();
 
 /* PWA: service worker + install prompt */

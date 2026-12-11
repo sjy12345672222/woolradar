@@ -25,6 +25,11 @@ ship a real product, put it online, and find real users.
   1-hour-before alarm for every worthwhile draw
 - 🤖 **Optional OpenAI enhancement** — bring your own API key for smarter
   extraction; without a key, built-in local rules keep the demo fully working
+- 🤖 **Local Agent bridge** — export worthwhile draws as `agent-tasks.json`,
+  run `woolradar_agent.py` on your own computer, and it queues each draw:
+  opens the link, shows requirements + a suggested comment, waits for you
+  to finish and press Enter. Random pauses, daily cap, no captcha bypass,
+  no bulk automation — human-in-the-loop by design
 - 📱 **Installable PWA** — add to home screen, standalone app window,
   bottom navigation, works offline after first load
 - 🔒 **Private by default** — text is processed in your browser; your API key
@@ -81,6 +86,39 @@ reason, WoolRadar silently falls back to local rules so the demo never breaks.
 personal use. For a public product, proxy requests through your own backend
 so keys are never exposed to end users.
 
+## Local Agent: let your own computer queue the draws
+
+WoolRadar can hand its filtered list to a small local agent that runs on
+**your** computer, in **your** logged-in browser:
+
+1. **Export tasks** — scan posts in the app, open the **Agent** section, and
+   download (or copy) `agent-tasks.json`. Each task carries the prize, draw
+   time, participation requirements, a suggested comment, and the post URL
+   (auto-extracted when the pasted text contains a link).
+2. **Download the script** — grab `woolradar_agent.py` from the Agent
+   section (or this repo) and put it in the same folder as the tasks file.
+   Python 3 standard library only, nothing to install.
+3. **Run it locally**:
+
+   ```bash
+   python3 woolradar_agent.py              # reads ./agent-tasks.json
+   python3 woolradar_agent.py --limit 10   # daily cap (default 20)
+   python3 woolradar_agent.py --dry-run    # preview only, opens nothing
+   ```
+
+   The agent opens each giveaway link one at a time, prints the requirements
+   and suggested comment, and waits for you to complete the follow / like /
+   comment yourself and press Enter (`s` skips, `q` quits). Between tasks it
+   pauses a random 20–60 seconds and enforces a daily cap, so the pace stays
+   human. It never logs in for you, never clicks or comments automatically,
+   and never bypasses captchas or platform risk controls — if a platform
+   says "too frequent", stop and come back another day.
+
+   Progress is saved to `woolradar-agent-state.json`, and results to
+   `agent-results.json`, which you can import back into the app's Agent
+   section to see what is done, skipped, or still pending.
+
+
 ## Roadmap: native apps with Capacitor
 
 The same static codebase can ship to the app stores via
@@ -107,7 +145,8 @@ import (“share this post to WoolRadar”), and background result checking.
 .
 ├── index.html          # App shell (Chinese UI, mobile-first)
 ├── styles.css          # Dragon-girl purple theme, bottom nav on mobile
-├── app.js              # Local parser, scoring, filters, .ics, OpenAI, PWA
+├── app.js              # Local parser, scoring, filters, .ics, OpenAI, Agent, PWA
+├── woolradar_agent.py  # Local agent bridge (stdlib only, human-in-the-loop)
 ├── manifest.json       # PWA manifest
 ├── sw.js               # Service worker (offline cache)
 └── icons/              # 192 / 512 / maskable / apple-touch icons
