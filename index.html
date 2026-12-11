@@ -18,128 +18,130 @@
 <body>
   <div class="glow glow-a"></div><div class="glow glow-b"></div>
   <header class="topbar">
-    <a class="brand" href="#" aria-label="WoolRadar 首页">
+    <a class="brand" href="#" data-i18n-aria="brandAria" aria-label="WoolRadar 首页">
       <span class="brand-mark" aria-hidden="true">🐉</span>
-      <span><strong>WoolRadar</strong><small>羊毛雷达</small></span>
+      <span><strong>WoolRadar</strong><small data-i18n="brandSub">羊毛雷达</small></span>
     </a>
-    <nav aria-label="页面导航">
-      <a href="#tool">开始扫描</a><a href="#results">结果</a><a href="#agent">Agent</a><a href="#how">怎么用</a>
+    <nav data-i18n-aria="navAria" aria-label="页面导航">
+      <a href="#tool" data-i18n="navScan">开始扫描</a><a href="#results" data-i18n="navResults">结果</a><a href="#agent">Agent</a><a href="#how" data-i18n="navHow">怎么用</a>
     </nav>
     <span class="badge">Merry Shipmas · OpenAI</span>
-    <button class="btn ghost install-btn" type="button" data-install hidden>安装 App</button>
+    <div class="lang-switch" role="group" aria-label="Language / 语言"><button type="button" data-lang="zh">中文</button><button type="button" data-lang="en">EN</button></div>
+    <button class="btn ghost install-btn" type="button" data-install data-i18n="installApp" hidden>安装 App</button>
   </header>
 
   <main>
     <section class="hero">
       <div>
         <p class="eyebrow">PASTE · SCORE · REMIND</p>
-        <h1>把抽奖帖子，<br><span>变成行动清单。</span></h1>
-        <p class="lead">粘贴抽奖 / 薅羊毛帖子，WoolRadar 自动提取奖品、开奖时间与参与要求，按有用程度打分，过滤没用的时尚小玩意和酒店住宿，再生成提醒清单与日历文件。</p>
+        <h1 data-i18n-html="heroTitle">把抽奖帖子，<br><span>变成行动清单。</span></h1>
+        <p class="lead" data-i18n="heroLead">粘贴抽奖 / 薅羊毛帖子，WoolRadar 自动提取奖品、开奖时间与参与要求，按有用程度打分，过滤没用的时尚小玩意和酒店住宿，再生成提醒清单与日历文件。</p>
         <div class="hero-actions">
-          <button class="btn primary" id="demoBtn" type="button">一键示例演示</button>
-          <a class="btn ghost" href="#tool">粘贴我的帖子</a>
+          <button class="btn primary" id="demoBtn" type="button" data-i18n="demoBtn">一键示例演示</button>
+          <a class="btn ghost" href="#tool" data-i18n="pasteMine">粘贴我的帖子</a>
         </div>
         <ul class="trust">
-          <li>✓ 无需注册</li><li>✓ 无 Key 也能用</li><li>✓ 本地规则兜底</li><li>✓ 导出 .ics</li><li>✓ 本地 Agent</li>
+          <li data-i18n="trust1">✓ 无需注册</li><li data-i18n="trust2">✓ 无 Key 也能用</li><li data-i18n="trust3">✓ 本地规则兜底</li><li data-i18n="trust4">✓ 导出 .ics</li><li data-i18n="trust5">✓ 本地 Agent</li>
         </ul>
       </div>
-      <aside class="radar-card" aria-label="扫描预览">
+      <aside class="radar-card" data-i18n-aria="previewAria" aria-label="扫描预览">
         <div class="radar"><span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span><span class="sweep"></span><i class="dot d1"></i><i class="dot d2"></i><i class="dot d3"></i><b>🐉</b></div>
-        <div class="mini-row"><span>电子产品</span><strong>92 分</strong></div>
-        <div class="mini-row"><span>现金红包</span><strong>88 分</strong></div>
-        <div class="mini-row muted"><span>唇釉 / 酒店住宿</span><strong>已过滤</strong></div>
+        <div class="mini-row"><span data-i18n="catElectronics">电子产品</span><strong data-i18n="score92">92 分</strong></div>
+        <div class="mini-row"><span data-i18n="cashRedPacket">现金红包</span><strong data-i18n="score88">88 分</strong></div>
+        <div class="mini-row muted"><span data-i18n="miniFiltered">唇釉 / 酒店住宿</span><strong data-i18n="filtered">已过滤</strong></div>
       </aside>
     </section>
 
     <section class="panel" id="tool">
       <div class="panel-head">
-        <div><p class="eyebrow">01 · INPUT</p><h2>粘贴帖子文本</h2></div>
-        <p>多条帖子用单独一行的 <code>---</code> 分隔。文本只在你的浏览器里处理；填了 API Key 时才会发送给 OpenAI。</p>
+        <div><p class="eyebrow">01 · INPUT</p><h2 data-i18n="inputTitle">粘贴帖子文本</h2></div>
+        <p data-i18n-html="inputDesc">多条帖子用单独一行的 <code>---</code> 分隔。文本只在你的浏览器里处理；填了 API Key 时才会发送给 OpenAI。</p>
       </div>
-      <label class="sr-only" for="inputText">抽奖帖子文本</label>
-      <textarea id="inputText" rows="11" placeholder="例如：宠粉抽奖！关注+点赞+评论，抽 1 位送 iPad，12月20日 20:00 开奖……"></textarea>
+      <label class="sr-only" for="inputText" data-i18n="inputLabel">抽奖帖子文本</label>
+      <textarea id="inputText" rows="11" data-i18n-ph="inputPlaceholder" placeholder="例如：宠粉抽奖！关注+点赞+评论，抽 1 位送 iPad，12月20日 20:00 开奖……"></textarea>
       <div class="options">
-        <label>OpenAI API Key（可选）
-          <input id="apiKey" type="password" autocomplete="off" placeholder="sk-…（只保存在当前页面内存）">
+        <label><span data-i18n="apiKeyLabel">OpenAI API Key（可选）</span>
+          <input id="apiKey" type="password" autocomplete="off" data-i18n-ph="apiKeyPlaceholder" placeholder="sk-…（只保存在当前页面内存）">
         </label>
-        <label>模型
+        <label><span data-i18n="modelLabel">模型</span>
           <input id="model" type="text" value="gpt-4o-mini" autocomplete="off">
         </label>
-        <label class="check"><input id="useAi" type="checkbox"> 用 OpenAI 增强提取</label>
+        <label class="check"><input id="useAi" type="checkbox"> <span data-i18n="useAiLabel">用 OpenAI 增强提取</span></label>
       </div>
       <div class="actions">
-        <button class="btn primary" id="analyzeBtn" type="button">开始扫描</button>
-        <button class="btn ghost" id="sampleBtn" type="button">填入示例</button>
-        <button class="btn text" id="clearBtn" type="button">清空</button>
+        <button class="btn primary" id="analyzeBtn" type="button" data-i18n="analyzeBtn">开始扫描</button>
+        <button class="btn ghost" id="sampleBtn" type="button" data-i18n="sampleBtn">填入示例</button>
+        <button class="btn text" id="clearBtn" type="button" data-i18n="clearBtn">清空</button>
         <span id="status" role="status" aria-live="polite"></span>
       </div>
     </section>
 
     <section class="panel" id="results">
       <div class="panel-head">
-        <div><p class="eyebrow">02 · RESULTS</p><h2>扫描结果</h2></div>
+        <div><p class="eyebrow">02 · RESULTS</p><h2 data-i18n="resultsTitle">扫描结果</h2></div>
         <div class="actions compact">
-          <button class="btn ghost" id="copyBtn" type="button" disabled>复制清单</button>
-          <button class="btn primary" id="icsBtn" type="button" disabled>导出 .ics 日历</button>
+          <button class="btn ghost" id="copyBtn" type="button" data-i18n="copyBtn" disabled>复制清单</button>
+          <button class="btn primary" id="icsBtn" type="button" data-i18n="icsBtn" disabled>导出 .ics 日历</button>
         </div>
       </div>
       <div class="stats" id="stats">
-        <div><strong>0</strong><span>识别帖子</span></div>
-        <div><strong>0</strong><span>值得参加</span></div>
-        <div><strong>0</strong><span>已过滤</span></div>
-        <div><strong>—</strong><span>最高分</span></div>
+        <div><strong>0</strong><span data-i18n="statPosts">识别帖子</span></div>
+        <div><strong>0</strong><span data-i18n="statGood">值得参加</span></div>
+        <div><strong>0</strong><span data-i18n="filtered">已过滤</span></div>
+        <div><strong>—</strong><span data-i18n="statTop">最高分</span></div>
       </div>
       <div id="cards" class="cards">
-        <div class="empty">还没有结果。点「一键示例演示」，3 秒看懂它怎么工作。</div>
+        <div class="empty" data-i18n="emptyInitial">还没有结果。点「一键示例演示」，3 秒看懂它怎么工作。</div>
       </div>
       <div class="checklist-wrap">
-        <h3>提醒清单</h3>
-        <ul id="checklist" class="checklist"><li class="empty-li">扫描后，这里会生成可勾选的行动清单。</li></ul>
+        <h3 data-i18n="checklistTitle">提醒清单</h3>
+        <ul id="checklist" class="checklist"><li class="empty-li" data-i18n="checklistEmpty">扫描后，这里会生成可勾选的行动清单。</li></ul>
       </div>
     </section>
 
     <section class="panel" id="agent">
       <div class="panel-head">
-        <div><p class="eyebrow">03 · LOCAL AGENT</p><h2>导入 Agent，自己电脑自动排队抽</h2></div>
-        <p>把值得抽的清单变成任务文件，在你自己的电脑上运行本地 Agent：它逐个打开链接、打印要求和建议评论，你手动完成关注/点赞/评论后按回车，它再继续下一条。带随机停顿和每日上限，不绕验证码、不批量刷。</p>
+        <div><p class="eyebrow">03 · LOCAL AGENT</p><h2 data-i18n="agentTitle">导入 Agent，自己电脑自动排队抽</h2></div>
+        <p data-i18n="agentDesc">把值得抽的清单变成任务文件，在你自己的电脑上运行本地 Agent：它逐个打开链接、打印要求和建议评论，你手动完成关注/点赞/评论后按回车，它再继续下一条。带随机停顿和每日上限，不绕验证码、不批量刷。</p>
       </div>
       <div class="agent-steps">
-        <article><b>1</b><h3>导出任务</h3><p>先扫描帖子，再下载或复制 <code>agent-tasks.json</code>（含奖品、开奖时间、要求、建议评论、链接）。帖子里带链接会自动提取。</p></article>
-        <article><b>2</b><h3>下载脚本</h3><p>下载 <code>woolradar_agent.py</code>，和任务文件放同一文件夹。只需要 Python 3，不用装任何库。</p></article>
-        <article><b>3</b><h3>自己电脑运行</h3><p>终端运行 <code>python3 woolradar_agent.py</code>，它逐个打开抽奖页，你做完按回车。跑完生成的 <code>agent-results.json</code> 可导入回来查看状态。</p></article>
+        <article><b>1</b><h3 data-i18n="agentStep1Title">导出任务</h3><p data-i18n-html="agentStep1">先扫描帖子，再下载或复制 <code>agent-tasks.json</code>（含奖品、开奖时间、要求、建议评论、链接）。帖子里带链接会自动提取。</p></article>
+        <article><b>2</b><h3 data-i18n="agentStep2Title">下载脚本</h3><p data-i18n-html="agentStep2">下载 <code>woolradar_agent.py</code>，和任务文件放同一文件夹。只需要 Python 3，不用装任何库。</p></article>
+        <article><b>3</b><h3 data-i18n="agentStep3Title">自己电脑运行</h3><p data-i18n-html="agentStep3">终端运行 <code>python3 woolradar_agent.py</code>，它逐个打开抽奖页，你做完按回车。跑完生成的 <code>agent-results.json</code> 可导入回来查看状态。</p></article>
       </div>
       <div class="actions">
-        <button class="btn primary" id="agentExportBtn" type="button" disabled>下载 agent-tasks.json</button>
-        <button class="btn ghost" id="agentCopyBtn" type="button" disabled>复制任务 JSON</button>
-        <a class="btn ghost" href="woolradar_agent.py" download>下载 woolradar_agent.py</a>
-        <span id="agentStatus" role="status" aria-live="polite">先扫描出值得参加的结果，这里就能导出。</span>
+        <button class="btn primary" id="agentExportBtn" type="button" data-i18n="agentExportBtn" disabled>下载 agent-tasks.json</button>
+        <button class="btn ghost" id="agentCopyBtn" type="button" data-i18n="agentCopyBtn" disabled>复制任务 JSON</button>
+        <a class="btn ghost" href="woolradar_agent.py" download data-i18n="agentDownloadScript">下载 woolradar_agent.py</a>
+        <span id="agentStatus" role="status" aria-live="polite" data-i18n="agentStatusDefault">先扫描出值得参加的结果，这里就能导出。</span>
       </div>
       <div class="agent-import">
-        <label>导入任务 / 结果 JSON 查看状态
+        <label><span data-i18n="agentImportLabel">导入任务 / 结果 JSON 查看状态</span>
           <input id="agentImport" type="file" accept="application/json,.json">
         </label>
-        <div id="agentImportList" class="agent-list"><p class="empty-li">还没有导入。运行完 Agent 后，把 agent-results.json 导进来，就能看到哪些已完成、哪些跳过。</p></div>
+        <div id="agentImportList" class="agent-list"><p class="empty-li" data-i18n="agentImportEmpty">还没有导入。运行完 Agent 后，把 agent-results.json 导进来，就能看到哪些已完成、哪些跳过。</p></div>
       </div>
     </section>
 
     <section class="how" id="how">
-      <article><b>1</b><h3>粘贴</h3><p>从微博、小红书、B站、抖音复制抽奖文案，多条用 --- 分隔。</p></article>
-      <article><b>2</b><h3>打分过滤</h3><p>电子、现金、家电、食品加分；小玩意、酒店住宿、无明确时间直接降权或过滤。</p></article>
-      <article><b>3</b><h3>提醒</h3><p>勾选完成项，导出 .ics 到手机/电脑日历，开奖前 1 小时提醒。</p></article>
+      <article><b>1</b><h3 data-i18n="how1Title">粘贴</h3><p data-i18n="how1">从微博、小红书、B站、抖音复制抽奖文案，多条用 --- 分隔。</p></article>
+      <article><b>2</b><h3 data-i18n="how2Title">打分过滤</h3><p data-i18n="how2">电子、现金、家电、食品加分；小玩意、酒店住宿、无明确时间直接降权或过滤。</p></article>
+      <article><b>3</b><h3 data-i18n="how3Title">提醒</h3><p data-i18n="how3">勾选完成项，导出 .ics 到手机/电脑日历，开奖前 1 小时提醒。</p></article>
     </section>
   </main>
 
   <footer>
-    <span>🐉 WoolRadar 羊毛雷达</span>
+    <span data-i18n="footerBrand">🐉 WoolRadar 羊毛雷达</span>
     <span>Built for Merry Shipmas · Static site · MIT License</span>
   </footer>
 
-  <nav class="bottom-nav" aria-label="App 底部导航">
-    <a href="#tool"><span>📋</span>粘贴</a>
-    <a href="#results"><span>🎯</span>结果</a>
-    <a href="#agent"><span>🤖</span>Agent</a>
-    <a href="#how"><span>💡</span>玩法</a>
-    <button type="button" data-install><span>📲</span>安装</button>
+  <nav class="bottom-nav" data-i18n-aria="bottomNavAria" aria-label="App 底部导航">
+    <a href="#tool"><span>📋</span><em data-i18n="bottomPaste">粘贴</em></a>
+    <a href="#results"><span>🎯</span><em data-i18n="bottomResults">结果</em></a>
+    <a href="#agent"><span>🤖</span><em>Agent</em></a>
+    <a href="#how"><span>💡</span><em data-i18n="bottomHow">玩法</em></a>
+    <button type="button" data-install><span>📲</span><em data-i18n="bottomInstall">安装</em></button>
+    <button type="button" id="langToggleMobile" aria-label="Switch language / 切换语言"><span>🌐</span><em id="langToggleMobileLabel">EN</em></button>
   </nav>
   <script src="app.js"></script>
 </body>

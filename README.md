@@ -30,6 +30,12 @@ ship a real product, put it online, and find real users.
   opens the link, shows requirements + a suggested comment, waits for you
   to finish and press Enter. Random pauses, daily cap, no captcha bypass,
   no bulk automation — human-in-the-loop by design
+- 🌐 **Chinese / English UI (i18n)** — tap **中文 / EN** in the top bar (or 🌐 in
+  the mobile bottom nav) to switch the whole interface; the choice is saved in
+  `localStorage`. Sample data, scoring reasons, checklist, `.ics`, and Agent
+  tasks all follow the selected language, and the local parser understands
+  English posts too (`follow / like / comment / repost`, `Draw date: Dec 15`,
+  `lip gloss` / `hotel stay` filters, `$52 cash`, follower-milestone draws)
 - 📱 **Installable PWA** — add to home screen, standalone app window,
   bottom navigation, works offline after first load
 - 🔒 **Private by default** — text is processed in your browser; your API key
@@ -37,9 +43,32 @@ ship a real product, put it online, and find real users.
 
 ## Try the demo
 
-Open the app and tap **一键示例演示** (one-tap demo). Seven sample posts are
+Open the app and tap **一键示例演示 / One-tap demo**. Seven sample posts are
 scanned instantly: an iPad, cash, an air fryer, and a snack box rank at the
-top, while lip glaze and a hotel stay are filtered out.
+top, while lip glaze (lip gloss) and a hotel stay are filtered out. Switch to
+**EN** first and the demo runs on English sample posts instead.
+
+## Languages (i18n)
+
+The UI is fully bilingual — **中文 (default)** and **English**:
+
+- Switch with the **中文 / EN** toggle in the top bar, or the 🌐 button in the
+  mobile bottom navigation. Your choice is remembered in `localStorage`
+  (`woolradar-lang`) across visits.
+- Everything switches: headings, navigation, buttons, instructions, the
+  three Agent steps, score/filter explanations, status messages, the
+  reminder checklist, `.ics` calendar text, exported Agent tasks (including
+  suggested comments), and the one-tap demo sample data.
+- The local parser is bilingual as well. English posts are understood
+  natively: requirements (`follow`, `like`, `save`, `comment`, `repost`,
+  `share`, `tag a friend`), draw dates (`Dec 15`, `December 15, 2026`,
+  `15 Dec`, with `8:00 PM` / `20:00` times, `tomorrow`, `tonight`), money
+  (`$52`, `52 dollars`), useful-prize keywords (electronics, cash, air
+  fryer…), and filters (`lip gloss`, `hotel stay`, `resort`, …).
+  Follower-milestone draws ("when we reach 10,000 followers") are penalized
+  just like their Chinese counterparts.
+- With OpenAI enhancement enabled, extraction reasons come back in the
+  selected UI language.
 
 ## Run locally
 
@@ -143,9 +172,9 @@ import (“share this post to WoolRadar”), and background result checking.
 
 ```text
 .
-├── index.html          # App shell (Chinese UI, mobile-first)
+├── index.html          # App shell (bilingual 中文/EN UI, mobile-first)
 ├── styles.css          # Dragon-girl purple theme, bottom nav on mobile
-├── app.js              # Local parser, scoring, filters, .ics, OpenAI, Agent, PWA
+├── app.js              # i18n dictionary, bilingual parser, scoring, .ics, OpenAI, Agent, PWA
 ├── woolradar_agent.py  # Local agent bridge (stdlib only, human-in-the-loop)
 ├── manifest.json       # PWA manifest
 ├── sw.js               # Service worker (offline cache)

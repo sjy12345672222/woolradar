@@ -1,4 +1,4 @@
-const CACHE = "woolradar-v2";
+const CACHE = "woolradar-v3";
 const ASSETS = [
   "./", "./index.html", "./styles.css", "./app.js", "./manifest.json", "./woolradar_agent.py",
   "./icons/icon-192.png", "./icons/icon-512.png",
